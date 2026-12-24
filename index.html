@@ -231,6 +231,49 @@
       color: var(--ink);
       backdrop-filter: blur(6px);
     }
+        .hero-countdown {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      text-align: center;
+      padding: 14px 28px;
+      background: rgba(8, 7, 9, 0.74);
+      border: 1px solid rgba(255, 85, 32, 0.5);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+      white-space: nowrap;
+    }
+    .hero-cd-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--flame);
+      margin-bottom: 4px;
+    }
+    .hero-cd-time {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 5vw, 3.3rem);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      text-shadow: 0 0 24px rgba(255, 85, 32, 0.45);
+    }
+    .hero-cd-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      animation: pulse 1.3s infinite;
+    }
+    @media (max-width: 640px) {
+      .hero-countdown { padding: 10px 18px; }
+    }
 
     .hero-bar {
       display: flex;
@@ -1028,7 +1071,6 @@
   <div class="top-bar">
     <div class="top-bar-inner">
       <span class="live-pill"><span class="pulse-dot"></span>EVENT // CASE 1225</span>
-      <span class="countdown-box" id="countdownBox">COUNTDOWN // --:--:--</span>
       <div class="top-right">
         <span id="syncStatus">SYNCING...</span>
         <button class="snow-toggle on" id="snowBtn" onclick="toggleSnow()">❄ 飄雪：開</button>
@@ -1040,6 +1082,10 @@
   <header class="hero">
     <div class="hero-frame">
       <div class="hero-stamp">GOOSE GOOSE DUCK // COLLAB</div>
+      <div class="hero-countdown" id="countdownBox">
+        <div class="hero-cd-label">LIVE COUNTDOWN // 12.25 13:00</div>
+        <div class="hero-cd-time">--:--:--</div>
+      </div>
       <div class="hero-img-wrap">
         <img class="hero-img" src="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" alt="全員惡鴨主視覺" />
       </div>
