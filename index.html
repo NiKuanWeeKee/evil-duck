@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#ff5520" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="12/25 全員惡鴨｜《鵝鴨殺》連動派對" />
-  <meta property="og:description" content="當日時間流程、語音房與開台規則、出席名單與當日角色配置即時同步。" />
-  <meta property="og:image" content="https://nikuanweekee.github.io/evil-duck/banner.jpg" />
+  <meta property="og:description" content="當日時間流程、語音房與開台規則、出席名單、多視窗看台與當日角色配置即時同步。" />
+  <meta property="og:image" content="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="12/25 全員惡鴨｜《鵝鴨殺》連動派對" />
-  <meta name="twitter:description" content="當日時間流程、語音房與開台規則、出席名單與當日角色配置即時同步。" />
-  <meta name="twitter:image" content="https://nikuanweekee.github.io/evil-duck/banner.jpg" />
+  <meta name="twitter:description" content="當日時間流程、語音房與開台規則、出席名單、多視窗看台與當日角色配置即時同步。" />
+  <meta name="twitter:image" content="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,7 @@
       --evil: #ff3b4e;
       --neutral: #f4b942;
       --pool: #4cc9f0;
+      --twitch: #a970ff;
 
       --ambient: rgba(255, 85, 32, 0.14);
 
@@ -70,6 +71,15 @@
       transition: background 0.5s ease;
     }
 
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .grain {
       position: fixed;
       inset: 0;
@@ -79,11 +89,12 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
+    /* 頂部播報狀態條 + 倒數計時 + 飄雪開關 */
     .top-bar {
       position: relative;
       z-index: 5;
       border-bottom: 1px solid var(--line);
-      background: rgba(8, 7, 9, 0.85);
+      background: rgba(8, 7, 9, 0.88);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.08em;
@@ -118,7 +129,40 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
     }
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .countdown-live {
+      color: var(--evil);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: pulse 1.3s infinite;
+    }
+    .top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .snow-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-dim);
+      padding: 2px 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .snow-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+    .snow-toggle.on { color: var(--pool); border-color: rgba(76, 201, 240, 0.4); }
 
+    /* Hero 區 */
     .hero {
       position: relative;
       z-index: 2;
@@ -208,7 +252,11 @@
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease;
     }
+    .brand-logo:active { transform: scale(0.92) rotate(-3deg); }
     .brand-eyebrow {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -240,7 +288,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border: 1px solid var(--line-strong);
       background: var(--bg-elev);
       color: var(--ink);
@@ -248,7 +296,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.18s ease;
     }
     .btn:hover:not(:disabled) {
@@ -272,17 +320,35 @@
       border-color: #ff7043;
       box-shadow: 0 8px 24px rgba(255, 85, 32, 0.35);
     }
+    .btn-gacha {
+      border-color: rgba(244, 185, 66, 0.55);
+      color: var(--gold);
+    }
+    .btn-gacha:hover {
+      border-color: var(--gold);
+      background: rgba(244, 185, 66, 0.1);
+    }
+    .btn-multi {
+      background: var(--twitch);
+      border-color: var(--twitch);
+      color: #0b0712;
+    }
+    .btn-multi:hover:not(:disabled) {
+      background: #bf94ff;
+      border-color: #bf94ff;
+    }
     .spin {
       display: inline-block;
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* 跑馬燈 */
     .ticker {
       position: relative;
       z-index: 2;
       border-bottom: 1px solid var(--line);
-      background: rgba(17, 15, 20, 0.7);
+      background: rgba(17, 15, 20, 0.72);
       overflow: hidden;
       white-space: nowrap;
       user-select: none;
@@ -292,10 +358,10 @@
       gap: 32px;
       padding: 9px 0;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
       color: var(--ink-dim);
-      animation: marquee 28s linear infinite;
+      animation: marquee 36s linear infinite;
     }
     .ticker-track span b {
       color: var(--flame);
@@ -309,6 +375,7 @@
       .ticker-track { animation: none; }
     }
 
+    /* Sticky 分頁 */
     .tabs-wrap {
       position: sticky;
       top: 0;
@@ -423,6 +490,7 @@
       border: 1px solid var(--line);
     }
 
+    /* 角色區 */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(110px, 1fr)) 2fr;
@@ -452,11 +520,7 @@
       line-height: 1;
       letter-spacing: 0.04em;
     }
-    .stat-note {
-      font-size: 0.88rem;
-      color: var(--ink-dim);
-      line-height: 1.5;
-    }
+    .stat-note { font-size: 0.88rem; color: var(--ink-dim); line-height: 1.5; }
     .c-good { color: var(--good); }
     .c-evil { color: var(--evil); }
     .c-neutral { color: var(--neutral); }
@@ -470,11 +534,7 @@
       border: 1px solid var(--line);
       margin-bottom: 24px;
     }
-    .win-item {
-      background: var(--bg);
-      padding: 14px 18px;
-      font-size: 0.85rem;
-    }
+    .win-item { background: var(--bg); padding: 14px 18px; font-size: 0.85rem; }
     .win-item strong {
       display: inline-block;
       font-size: 0.78rem;
@@ -497,11 +557,7 @@
       border: 1px solid var(--line);
       margin-bottom: 10px;
     }
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       font-family: var(--font-sans);
       font-size: 0.82rem;
@@ -514,11 +570,7 @@
       transition: all 0.15s;
     }
     .chip:hover { color: var(--ink); border-color: var(--line-strong); }
-    .chip.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
+    .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .chip[data-f="好人"].active { background: var(--good); border-color: var(--good); color: #05140c; }
     .chip[data-f="壞人"].active { background: var(--evil); border-color: var(--evil); color: #190407; }
     .chip[data-f="中立"].active { background: var(--neutral); border-color: var(--neutral); color: #171002; }
@@ -554,12 +606,7 @@
       user-select: none;
       padding: 4px 6px;
     }
-    .toggle-check input {
-      accent-color: var(--flame);
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-    }
+    .toggle-check input { accent-color: var(--flame); width: 14px; height: 14px; cursor: pointer; }
 
     .role-grid {
       display: grid;
@@ -593,11 +640,7 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .role-name {
-      font-size: 1.02rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-    }
+    .role-name { font-size: 1.02rem; font-weight: 900; letter-spacing: 0.02em; }
     .tag {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -607,7 +650,7 @@
       white-space: nowrap;
       border: 1px solid transparent;
     }
-    .tag-must {
+    .tag-must, .tag-ok {
       color: var(--good);
       background: rgba(46, 230, 138, 0.08);
       border-color: rgba(46, 230, 138, 0.35);
@@ -617,26 +660,15 @@
       background: rgba(76, 201, 240, 0.08);
       border-color: rgba(76, 201, 240, 0.3);
     }
-    .tag-ok {
-      color: var(--good);
-      background: rgba(46, 230, 138, 0.08);
-      border-color: rgba(46, 230, 138, 0.35);
-    }
     .tag-muted {
       color: var(--ink-dim);
       background: rgba(255, 255, 255, 0.04);
       border-color: var(--line);
     }
-    .role-skill {
-      font-size: 0.86rem;
-      color: #cdc4ba;
-      line-height: 1.6;
-    }
+    .role-skill { font-size: 0.86rem; color: #cdc4ba; line-height: 1.6; }
 
-    .timeline {
-      border-top: 1px solid var(--line);
-      margin-bottom: 40px;
-    }
+    /* 時間軸與規則 */
+    .timeline { border-top: 1px solid var(--line); margin-bottom: 40px; }
     .tl-item {
       display: grid;
       grid-template-columns: 150px 1fr;
@@ -660,20 +692,9 @@
       letter-spacing: 0.05em;
       color: var(--flame);
     }
-    .tl-dur {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-dim);
-    }
-    .tl-title {
-      font-size: 1.04rem;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-    .tl-sub {
-      font-size: 0.85rem;
-      color: var(--ink-dim);
-    }
+    .tl-dur { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-dim); }
+    .tl-title { font-size: 1.04rem; font-weight: 900; margin-bottom: 4px; }
+    .tl-sub { font-size: 0.85rem; color: var(--ink-dim); }
 
     .rules-list {
       display: grid;
@@ -688,28 +709,10 @@
       flex-direction: column;
       gap: 6px;
     }
-    .rule-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .rule-idx {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--flame);
-      font-weight: 700;
-    }
-    .rule-item h4 {
-      font-size: 0.94rem;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 0.03em;
-    }
-    .rule-item p {
-      font-size: 0.86rem;
-      color: var(--ink);
-      word-break: break-word;
-    }
+    .rule-head { display: flex; align-items: center; gap: 10px; }
+    .rule-idx { font-family: var(--font-mono); font-size: 0.72rem; color: var(--flame); font-weight: 700; }
+    .rule-item h4 { font-size: 0.94rem; font-weight: 900; color: var(--gold); letter-spacing: 0.03em; }
+    .rule-item p { font-size: 0.86rem; color: var(--ink); word-break: break-word; }
     .rule-item .extra {
       font-size: 0.79rem;
       color: var(--ink-dim);
@@ -725,6 +728,7 @@
     }
     a.inline-link:hover { border-bottom-color: var(--flame); }
 
+    /* 出席名單 + MultiTwitch 多視窗列 */
     .roster-header {
       display: flex;
       flex-wrap: wrap;
@@ -734,7 +738,7 @@
       padding: 18px 20px;
       background: var(--bg-elev);
       border: 1px solid var(--line);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
     .progress-wrap {
       flex: 1;
@@ -755,17 +759,35 @@
       color: var(--gold);
       line-height: 1;
     }
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
+    .progress-bar { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--flame), var(--gold));
       transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .multi-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(169, 112, 255, 0.06);
+      border: 1px solid rgba(169, 112, 255, 0.3);
+      margin-bottom: 18px;
+    }
+    .multi-info {
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .multi-info strong { color: var(--twitch); }
+    .multi-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
 
     .member-list {
       display: grid;
@@ -782,35 +804,15 @@
       gap: 6px;
       transition: border-color 0.15s, background 0.15s;
     }
-    .member-card:hover {
-      background: var(--bg-hover);
-      border-color: var(--line-strong);
+    .member-card:hover { background: var(--bg-hover); border-color: var(--line-strong); }
+    .member-card.selected {
+      border-color: var(--twitch);
+      background: rgba(169, 112, 255, 0.08);
     }
-    .member-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .member-name-wrap {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      min-width: 0;
-    }
-    .member-no {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      line-height: 1;
-      color: var(--ink-faint);
-    }
-    .member-name {
-      font-weight: 900;
-      font-size: 0.98rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .member-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .member-name-wrap { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .member-no { font-family: var(--font-display); font-size: 1.25rem; line-height: 1; color: var(--ink-faint); }
+    .member-name { font-weight: 900; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .member-meta {
       display: flex;
       flex-wrap: wrap;
@@ -820,33 +822,158 @@
       color: var(--ink-dim);
       font-family: var(--font-mono);
     }
-    .dc-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .dc-dot::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink-faint);
-    }
-    .dc-dot.in::before {
-      background: var(--good);
-      box-shadow: 0 0 8px var(--good);
-    }
-    .twitch-link {
-      color: #b983ff;
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .dc-dot { display: inline-flex; align-items: center; gap: 5px; }
+    .dc-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); }
+    .dc-dot.in::before { background: var(--good); box-shadow: 0 0 8px var(--good); }
+    .twitch-link { color: var(--twitch); text-decoration: none; font-weight: 600; }
     .twitch-link:hover { text-decoration: underline; }
+    .multi-pick {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border: 1px solid rgba(169, 112, 255, 0.4);
+      background: transparent;
+      color: var(--twitch);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .multi-pick.picked {
+      background: var(--twitch);
+      color: #0b0712;
+      font-weight: 700;
+    }
     .member-note {
       font-size: 0.79rem;
       color: var(--gold);
       padding-top: 6px;
       border-top: 1px dashed var(--line);
+    }
+
+    /* ===== 拉霸抽卡機彈窗 ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 4, 7, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .gacha-modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line-strong);
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .gacha-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--ink-dim);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+    .gacha-close:hover { color: var(--ink); }
+    .gacha-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .gacha-title { font-size: 1.25rem; font-weight: 900; margin-bottom: 16px; }
+    .gacha-slot {
+      border: 1px solid var(--line-strong);
+      border-left: 4px solid var(--flame);
+      background: var(--bg);
+      padding: 22px 20px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      transition: border-color 0.25s;
+    }
+    .gacha-slot[data-f="好人"] { border-left-color: var(--good); }
+    .gacha-slot[data-f="壞人"] { border-left-color: var(--evil); }
+    .gacha-slot[data-f="中立"] { border-left-color: var(--neutral); }
+    .gacha-role { font-size: 1.8rem; font-weight: 900; line-height: 1.2; }
+    .gacha-faction { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-dim); }
+    .gacha-skill { font-size: 0.85rem; color: #cdc4ba; }
+    .gacha-roast {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    .gacha-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .gacha-actions .btn { flex: 1; justify-content: center; }
+
+    /* ===== 隱藏彩蛋：緊急會議警報 ===== */
+    .alarm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: rgba(18, 2, 5, 0.94);
+      animation: alarmFlash 0.65s infinite alternate;
+    }
+    .alarm-overlay.open { display: flex; }
+    @keyframes alarmFlash {
+      from { box-shadow: inset 0 0 90px rgba(255, 30, 50, 0.55); }
+      to { box-shadow: inset 0 0 180px rgba(255, 30, 50, 0.95); }
+    }
+    .alarm-stripe {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: repeating-linear-gradient(-45deg, var(--evil), var(--evil) 16px, #120205 16px, #120205 32px);
+    }
+    .alarm-stripe.top { top: 0; }
+    .alarm-stripe.bottom { bottom: 0; }
+    .alarm-badge {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      color: var(--evil);
+      border: 1px solid var(--evil);
+      padding: 4px 14px;
+      margin-bottom: 14px;
+    }
+    .alarm-big {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 10vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-shadow: 0 0 32px rgba(255, 59, 78, 0.85);
+      margin-bottom: 14px;
+    }
+    .alarm-msg {
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      font-weight: 700;
+      color: #ffd6da;
+      max-width: 560px;
+      margin-bottom: 28px;
     }
 
     .loading {
@@ -858,6 +985,8 @@
       letter-spacing: 0.08em;
     }
     .footer {
+      position: relative;
+      z-index: 2;
       max-width: 1120px;
       margin: 0 auto;
       padding: 20px 24px 40px;
@@ -875,11 +1004,7 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat-cell { border-bottom: 1px solid var(--line); }
       .stat-cell:nth-child(2n) { border-right: none; }
-      .stat-cell:last-child {
-        grid-column: 1 / -1;
-        border-right: none;
-        border-bottom: none;
-      }
+      .stat-cell:last-child { grid-column: 1 / -1; border-right: none; border-bottom: none; }
     }
     @media (max-width: 640px) {
       .hero { padding: 14px 16px 0; }
@@ -888,44 +1013,41 @@
       .brand-logo { height: 58px; }
       .tabs { padding: 0 16px; gap: 22px; }
       .container { padding: 24px 16px 48px; }
-      .tl-item {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 16px 8px;
-      }
-      .tl-left {
-        flex-direction: row;
-        align-items: baseline;
-        gap: 12px;
-        border-right: none;
-        padding-right: 0;
-      }
+      .tl-item { grid-template-columns: 1fr; gap: 8px; padding: 16px 8px; }
+      .tl-left { flex-direction: row; align-items: baseline; gap: 12px; border-right: none; padding-right: 0; }
       .search-box { margin-left: 0; max-width: none; width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="ambient-glow" id="ambientGlow"></div>
+  <canvas id="snowCanvas"></canvas>
   <div class="grain"></div>
 
+  <!-- 頂部狀態＋開播倒數＋飄雪開關 -->
   <div class="top-bar">
     <div class="top-bar-inner">
       <span class="live-pill"><span class="pulse-dot"></span>EVENT // CASE 1225</span>
-      <span id="syncStatus">SYNCING SHEET...</span>
+      <span class="countdown-box" id="countdownBox">COUNTDOWN // --:--:--</span>
+      <div class="top-right">
+        <span id="syncStatus">SYNCING...</span>
+        <button class="snow-toggle on" id="snowBtn" onclick="toggleSnow()">❄ 飄雪：開</button>
+      </div>
     </div>
   </div>
 
+  <!-- Hero 區 -->
   <header class="hero">
     <div class="hero-frame">
       <div class="hero-stamp">GOOSE GOOSE DUCK // COLLAB</div>
       <div class="hero-img-wrap">
-        <img class="hero-img" src="banner.jpg" alt="全員惡鴨主視覺" />
+        <img class="hero-img" src="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" alt="全員惡鴨主視覺" />
       </div>
     </div>
 
     <div class="hero-bar">
       <div class="brand">
-        <img class="brand-logo" src="logo.png" alt="全員惡鴨" />
+        <img class="brand-logo" id="brandLogo" src="https://i.postimg.cc/258fTzSS/quan-yuan-e-ya.png" alt="全員惡鴨" title="點我有驚喜？" />
         <div class="brand-info">
           <div class="brand-eyebrow">SPECIAL COLLABORATION NIGHT</div>
           <h1 id="eventTitle">12/25（五）《鵝鴨殺》連動派對</h1>
@@ -934,18 +1056,19 @@
       </div>
       <div class="hero-actions">
         <a class="btn btn-dc" href="https://www.twitch.tv/weekee0121" target="_blank" rel="noopener noreferrer">
-          WeeKee Twitch 直播 ↗
+          WeeKee Twitch ↗
         </a>
+        <button class="btn btn-gacha" onclick="openGacha()">🎲 試手氣</button>
         <button class="btn" id="reloadBtn" onclick="loadData()">
-          <span id="reloadIcon">↻</span> 重整資料
+          <span id="reloadIcon">↻</span> 重整
         </button>
       </div>
     </div>
   </header>
 
+  <!-- 搞笑跑馬燈 -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span><b>//</b> 全員惡鴨</span>
       <span><b>//</b> 聖誕節不送禮物只送刀</span>
       <span><b>//</b> 我真的只是路過做任務</span>
       <span><b>//</b> TWITCH.TV/WEEKEE0121 主辦直播中</span>
@@ -954,7 +1077,6 @@
       <span><b>//</b> 追隨 WEEKEE0121 聽說不會被首刀</span>
       <span><b>//</b> 好人票好人・惡鴨笑死人</span>
       <span><b>//</b> 友情破壞之夜正式開始</span>
-      <span><b>//</b> 全員惡鴨</span>
       <span><b>//</b> 聖誕節不送禮物只送刀</span>
       <span><b>//</b> 我真的只是路過做任務</span>
       <span><b>//</b> TWITCH.TV/WEEKEE0121 主辦直播中</span>
@@ -966,6 +1088,7 @@
     </div>
   </div>
 
+  <!-- Sticky 分頁 -->
   <div class="tabs-wrap">
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="schedule" onclick="switchTab('schedule')">
@@ -983,6 +1106,7 @@
   <main class="container">
     <div id="loading" class="loading">[ 同步 Google 試算表資料中... ]</div>
 
+    <!-- 01 流程與規則 -->
     <section id="panel-schedule" class="panel">
       <div class="section-head">
         <div class="section-title">當日時間流程</div>
@@ -997,6 +1121,7 @@
       <div class="rules-list" id="rulesContainer"></div>
     </section>
 
+    <!-- 02 出席名單 + MultiTwitch -->
     <section id="panel-members" class="panel">
       <div class="roster-header">
         <div class="progress-wrap" id="memberProgress"></div>
@@ -1004,9 +1129,22 @@
           <input type="checkbox" id="onlyMissingDC" onchange="renderMembers()"> 只看未進 DC
         </label>
       </div>
+
+      <div class="multi-bar">
+        <div class="multi-info">
+          <span>📺 <strong>多視窗看台</strong>：點選卡片上的「+ 多視窗」自由組合（目前選了 <strong id="multiCount">0</strong> 台）</span>
+        </div>
+        <div class="multi-actions">
+          <button class="btn btn-sm" onclick="selectAllTwitch()">全選</button>
+          <button class="btn btn-sm" onclick="clearAllTwitch()">清空</button>
+          <button class="btn btn-sm btn-multi" id="openMultiBtn" onclick="openMultiTwitch()" disabled>開啟 MultiTwitch ↗</button>
+        </div>
+      </div>
+
       <div class="member-list" id="membersContainer"></div>
     </section>
 
+    <!-- 03 當日角色 -->
     <section id="panel-roles" class="panel">
       <div class="stats-grid" id="roleStats"></div>
       <div class="win-list" id="winConditions"></div>
@@ -1031,17 +1169,51 @@
   </main>
 
   <footer class="footer">
-    <span>12/25 全員惡鴨 // GOOSE GOOSE DUCK</span>
+    <span>12/25 全員惡鴨 // HOSTED BY WEEKEE</span>
     <span id="footerInfo">LIVE SYNC</span>
   </footer>
 
+  <!-- 🎲 拉霸抽卡彈窗 -->
+  <div class="modal-backdrop" id="gachaModal" onclick="if(event.target===this) closeGacha()">
+    <div class="gacha-modal">
+      <button class="gacha-close" onclick="closeGacha()" aria-label="關閉">×</button>
+      <div class="gacha-eyebrow">FATE ROULETTE // 12.25</div>
+      <div class="gacha-title">測測你今晚會抽到什麼鴨</div>
+      <div class="gacha-slot" id="gachaSlot">
+        <div class="gacha-faction" id="gachaFaction">READY</div>
+        <div class="gacha-role" id="gachaRole">按下下方開始抽卡</div>
+        <div class="gacha-skill" id="gachaSkill">將從本次連動「當日角色池」隨機抽出你的命定身分。</div>
+        <div class="gacha-roast" id="gachaRoast" style="display:none;"></div>
+      </div>
+      <div class="gacha-actions">
+        <button class="btn btn-dc" id="spinBtn" onclick="spinGacha()">🎲 開始抽卡</button>
+        <button class="btn" id="copyGachaBtn" onclick="copyGachaResult()" disabled>📋 複製曬卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🚨 隱藏彩蛋：緊急會議警報 -->
+  <div class="alarm-overlay" id="alarmOverlay">
+    <div class="alarm-stripe top"></div>
+    <div class="alarm-stripe bottom"></div>
+    <div class="alarm-badge">🚨 BODY REPORTED // CASE 1225</div>
+    <div class="alarm-big">EMERGENCY MEETING</div>
+    <div class="alarm-msg" id="alarmMsg">有人在電氣室發現主辦 WeeKee 的屍體！</div>
+    <button class="btn btn-dc" onclick="closeAlarm()">投出主辦（關閉警報）</button>
+  </div>
+
   <script>
+    // ▼ 你的 GAS JSON API 網址
     const API_URL = 'https://script.google.com/macros/s/AKfycbwj7SNxS8vujXMivZa3ZEeHuSGMsNXx3Mz8e6T673DZ2ESiUWT7ZbSWVJNvCBzyCp-4RA/exec';
+    // ▼ 活動開播時間（台灣時間 +08:00，若不是 20:00 可直接改這裡）
+    const EVENT_START = '2026-12-25T13:00:00+08:00';
+    const HOST_TWITCH = 'https://www.twitch.tv/weekee0121';
 
     let DATA = null;
     let CURRENT_FACTION = 'ALL';
     let ACTIVE_TAB = 'schedule';
     let IS_LOADING = false;
+    const SELECTED_TWITCH = new Set();
 
     const AMBIENT_MAP = {
       'ALL': 'rgba(255, 85, 32, 0.14)',
@@ -1063,11 +1235,18 @@
       return esc(str).replace(/(https?:\/\/[^\s<]+)/g, '<a class="inline-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
     }
 
-    function formatTwitchUrl(val) {
+    function extractTwitchHandle(val) {
       const s = String(val || '').trim();
       if (!s) return '';
-      if (/^https?:\/\//i.test(s)) return s;
-      return 'https://www.twitch.tv/' + encodeURIComponent(s.replace(/^@/, ''));
+      const m = s.match(/twitch\.tv\/([a-zA-Z0-9_]+)/i);
+      if (m) return m[1];
+      const clean = s.replace(/^@/, '');
+      return /^[a-zA-Z0-9_]+$/.test(clean) ? clean : '';
+    }
+
+    function formatTwitchUrl(val) {
+      const handle = extractTwitchHandle(val);
+      return handle ? 'https://www.twitch.tv/' + encodeURIComponent(handle) : '';
     }
 
     function switchTab(name, updateHash = true) {
@@ -1102,7 +1281,7 @@
 
       btn.disabled = loading;
       icon.classList.toggle('spin', loading);
-      document.getElementById('syncStatus').textContent = loading ? 'SYNCING SHEET...' : ('UPDATED // ' + (DATA?.updatedAt || 'LIVE'));
+      document.getElementById('syncStatus').textContent = loading ? 'SYNCING...' : ('SYNCED // ' + (DATA?.updatedAt || 'LIVE'));
 
       if (loading && !DATA) {
         loadingEl.style.display = 'block';
@@ -1266,9 +1445,11 @@
           const displayName = m.name || '待補／遞補';
           const isOk = m.status === '已確認';
           const idText = m.id && m.id !== '—' ? m.id : '';
+          const handle = extractTwitchHandle(m.twitch);
           const twitchUrl = formatTwitchUrl(m.twitch);
+          const isPicked = handle && SELECTED_TWITCH.has(handle);
           return `
-            <div class="member-card">
+            <div class="member-card ${isPicked ? 'selected' : ''}">
               <div class="member-top">
                 <div class="member-name-wrap">
                   <span class="member-no">${esc(String(m.no ?? '').padStart(2, '0'))}</span>
@@ -1281,14 +1462,258 @@
                 ${m.group ? `<span>${esc(m.group)}</span>` : ''}
                 <span class="dc-dot ${m.inDC ? 'in' : ''}">${m.inDC ? '已進 DC' : '未進 DC'}</span>
                 ${twitchUrl ? `<a class="twitch-link" href="${esc(twitchUrl)}" target="_blank" rel="noopener noreferrer">Twitch ↗</a>` : ''}
+                ${handle ? `<button class="multi-pick ${isPicked ? 'picked' : ''}" onclick="toggleTwitchPick('${esc(handle)}')">${isPicked ? '✓ 已選' : '+ 多視窗'}</button>` : ''}
               </div>
               ${m.note ? `<div class="member-note">${esc(m.note)}</div>` : ''}
             </div>
           `;
         }).join('')
         : '<div class="loading">[ 沒有符合條件的成員 ]</div>';
+
+      updateMultiBar();
     }
 
+    /* ===== 1. 多視窗看台 MultiTwitch ===== */
+    function toggleTwitchPick(handle) {
+      if (SELECTED_TWITCH.has(handle)) SELECTED_TWITCH.delete(handle);
+      else SELECTED_TWITCH.add(handle);
+      renderMembers();
+    }
+    function selectAllTwitch() {
+      (DATA?.overview?.members || []).forEach(m => {
+        const h = extractTwitchHandle(m.twitch);
+        if (h) SELECTED_TWITCH.add(h);
+      });
+      renderMembers();
+    }
+    function clearAllTwitch() {
+      SELECTED_TWITCH.clear();
+      renderMembers();
+    }
+    function updateMultiBar() {
+      const count = SELECTED_TWITCH.size;
+      document.getElementById('multiCount').textContent = count;
+      document.getElementById('openMultiBtn').disabled = count === 0;
+    }
+    function openMultiTwitch() {
+      if (!SELECTED_TWITCH.size) return;
+      const list = Array.from(SELECTED_TWITCH).map(encodeURIComponent).join('/');
+      window.open('https://multitwitch.tv/' + list, '_blank', 'noopener,noreferrer');
+    }
+
+    /* ===== 2. 開播倒數計時器 ===== */
+    function updateCountdown() {
+      const box = document.getElementById('countdownBox');
+      const diff = new Date(EVENT_START).getTime() - Date.now();
+      if (isNaN(diff)) return;
+      if (diff <= 0) {
+        box.innerHTML = `<a class="countdown-live" href="${HOST_TWITCH}" target="_blank" rel="noopener noreferrer">🔴 LIVE NOW // 全員惡鴨開殺中 ↗</a>`;
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      box.textContent = `COUNTDOWN // ${d > 0 ? d + 'D ' : ''}${pad(h)}H ${pad(m)}M ${pad(s)}S`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ===== 3. 命定角色拉霸抽卡機 ===== */
+    let LAST_GACHA = null;
+    let IS_SPINNING = false;
+
+    const FALLBACK_ROLES = [
+      { name: '呆呆鳥', faction: '中立', skill: '被投票出局即可獲勝。' },
+      { name: '加拿大鵝', faction: '好人', skill: '殺死你的人會在 1 秒後自動報告屍體。' },
+      { name: '警長', faction: '好人', skill: '可以殺任何人，但誤殺好人自己也會死。' },
+      { name: '刺客', faction: '壞人', skill: '會議期間猜對玩家身分即可直接狙殺。' },
+      { name: '專業殺手', faction: '壞人', skill: '好人看不到你的屍體，靠近才會自動報告。' }
+    ];
+
+    function getRoast(role) {
+      const n = String(role.name || '');
+      if (n.includes('呆呆鳥')) return '評語：「今晚唯一目標：裝得很可疑，拜託大家快票我！」';
+      if (n.includes('加拿大')) return '評語：「請往壞人懷裡撞，謝謝你為團隊的犧牲。」';
+      if (n.includes('警長') || n.includes('正義')) return '評語：「手別抖，第一槍先瞄準最吵的那個！」';
+      if (n.includes('刺客')) return '評語：「開會直接盲狙主辦 WeeKee，準不準不重要，爽就好。」';
+      if (n.includes('禿鷹') || n.includes('鵜鶘') || n.includes('食')) return '評語：「今晚聖誕大餐就是大家的屍體，吃飽喝足。」';
+      if (role.faction === '壞人') return '評語：「聖誕節不送禮物只送刀，第一刀請優先找主辦。」';
+      if (role.faction === '中立') return '評語：「管他好人壞人，今晚全場都是我的棋子！」';
+      return '評語：「乖乖做任務，但請小心背後的每一個『好朋友』。」';
+    }
+
+    function openGacha() {
+      document.getElementById('gachaModal').classList.add('open');
+    }
+    function closeGacha() {
+      document.getElementById('gachaModal').classList.remove('open');
+    }
+
+    function spinGacha() {
+      if (IS_SPINNING) return;
+      const pool = (DATA?.roles?.list && DATA.roles.list.length) ? DATA.roles.list : FALLBACK_ROLES;
+      IS_SPINNING = true;
+      document.getElementById('spinBtn').disabled = true;
+      document.getElementById('copyGachaBtn').disabled = true;
+      document.getElementById('gachaRoast').style.display = 'none';
+
+      const slot = document.getElementById('gachaSlot');
+      const fEl = document.getElementById('gachaFaction');
+      const rEl = document.getElementById('gachaRole');
+      const sEl = document.getElementById('gachaSkill');
+
+      let step = 0;
+      const totalSteps = 18;
+      function tick() {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        slot.dataset.f = pick.faction || '';
+        fEl.textContent = (pick.faction || '神秘陣營') + ' // ROLLING...';
+        rEl.textContent = pick.name || '未知角色';
+        sEl.textContent = pick.skill || '';
+        step++;
+        if (step < totalSteps) {
+          setTimeout(tick, 45 + step * 10);
+        } else {
+          LAST_GACHA = { ...pick, roast: getRoast(pick) };
+          fEl.textContent = (pick.faction || '神秘陣營') + ' // RESULT';
+          const roastEl = document.getElementById('gachaRoast');
+          roastEl.textContent = LAST_GACHA.roast;
+          roastEl.style.display = 'block';
+          IS_SPINNING = false;
+          document.getElementById('spinBtn').disabled = false;
+          document.getElementById('spinBtn').textContent = '🎲 再抽一次';
+          document.getElementById('copyGachaBtn').disabled = false;
+          document.getElementById('copyGachaBtn').textContent = '📋 複製曬卡';
+        }
+      }
+      tick();
+    }
+
+    async function copyGachaResult() {
+      if (!LAST_GACHA) return;
+      const text = `【12/25 全員惡鴨】我今晚抽到的命定角色是《${LAST_GACHA.name}》（${LAST_GACHA.faction}）！\n${LAST_GACHA.roast}\n來看 WeeKee 直播 👉 ${HOST_TWITCH}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('copyGachaBtn').textContent = '✔ 已複製到剪貼簿';
+      } catch {
+        prompt('複製以下戰績貼去聊天室：', text);
+      }
+    }
+
+    /* ===== 4. 隱藏彩蛋：連點 Logo 5 下觸發緊急會議 ===== */
+    let logoClicks = 0;
+    let logoTimer = null;
+    const ALARM_MSGS = [
+      '有人在電氣室發現主辦 WeeKee 的屍體！大家快來投票！',
+      '緊急通報：有人還沒追隨 weekee0121 就想在聖誕節刀人！',
+      '開會了！剛剛到底是誰在通風口旁邊鬼鬼祟祟？',
+      '警告：本場好人智商疑似集體離線，請主辦出面負責！'
+    ];
+
+    function playAlarmBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 0.22].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(680, ctx.currentTime + offset);
+          osc.frequency.exponentialRampToValueAtTime(420, ctx.currentTime + offset + 0.18);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.19);
+        });
+      } catch {}
+    }
+
+    document.getElementById('brandLogo').addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoTimer);
+      logoTimer = setTimeout(() => { logoClicks = 0; }, 2200);
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        document.getElementById('alarmMsg').textContent = ALARM_MSGS[Math.floor(Math.random() * ALARM_MSGS.length)];
+        document.getElementById('alarmOverlay').classList.add('open');
+        playAlarmBeep();
+      }
+    });
+
+    function closeAlarm() {
+      document.getElementById('alarmOverlay').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeGacha(); closeAlarm(); }
+    });
+
+    /* ===== 5. 暗黑聖誕飄雪＋火星特效 ===== */
+    const snowCanvas = document.getElementById('snowCanvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let snowEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let flakes = [];
+    let snowRAF = null;
+
+    function initSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      const count = Math.min(55, Math.floor(window.innerWidth / 26));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2 + 0.8,
+        vy: Math.random() * 0.65 + 0.25,
+        vx: (Math.random() - 0.5) * 0.4,
+        ember: Math.random() < 0.18,
+        alpha: Math.random() * 0.45 + 0.15
+      }));
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (!snowEnabled) return;
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
+        if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+        if (f.x > snowCanvas.width) f.x = 0;
+        if (f.x < 0) f.x = snowCanvas.width;
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fillStyle = f.ember
+          ? `rgba(255, 85, 32, ${f.alpha + 0.2})`
+          : `rgba(243, 237, 228, ${f.alpha})`;
+        sCtx.fill();
+      }
+      snowRAF = requestAnimationFrame(drawSnow);
+    }
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      const btn = document.getElementById('snowBtn');
+      btn.classList.toggle('on', snowEnabled);
+      btn.textContent = snowEnabled ? '❄ 飄雪：開' : '❄ 飄雪：關';
+      if (snowEnabled) drawSnow();
+      else {
+        cancelAnimationFrame(snowRAF);
+        sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      }
+    }
+
+    window.addEventListener('resize', initSnow);
+    initSnow();
+    if (snowEnabled) drawSnow();
+    else {
+      const btn = document.getElementById('snowBtn');
+      btn.classList.remove('on');
+      btn.textContent = '❄ 飄雪：關';
+    }
+
+    // URL Hash 支援
     const initialHash = location.hash.replace('#', '');
     if (['schedule', 'members', 'roles'].includes(initialHash)) {
       ACTIVE_TAB = initialHash;
