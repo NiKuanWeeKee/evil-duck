@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>12/25 全員惡鴨｜《鵝鴨殺》連動</title>
+
+  <!-- Discord / 社群大圖嵌入設定 -->
+  <meta name="theme-color" content="#ff5520" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="12/25 全員惡鴨｜《鵝鴨殺》連動派對" />
+  <meta property="og:description" content="當日時間流程、語音房與開台規則、出席名單與當日角色配置即時同步。" />
+  <meta property="og:image" content="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="12/25 全員惡鴨｜《鵝鴨殺》連動派對" />
+  <meta name="twitter:description" content="當日時間流程、語音房與開台規則、出席名單與當日角色配置即時同步。" />
+  <meta name="twitter:image" content="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080709;
+      --bg-elev: #110f14;
+      --bg-hover: #18151d;
+      --ink: #f3ede4;
+      --ink-dim: #9b9288;
+      --ink-faint: rgba(243, 237, 228, 0.36);
+      --line: rgba(243, 237, 228, 0.11);
+      --line-strong: rgba(243, 237, 228, 0.28);
+
+      --flame: #ff5520;
+      --gold: #f4b942;
+      --good: #2ee68a;
+      --evil: #ff3b4e;
+      --neutral: #f4b942;
+      --pool: #4cc9f0;
+
+      --ambient: rgba(255, 85, 32, 0.14);
+
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Bebas Neue', 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1100px;
+      height: 520px;
+      background: radial-gradient(ellipse at center, var(--ambient) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 7, 9, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+    }
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--flame);
+      box-shadow: 0 0 10px var(--flame);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+    }
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      background: #000;
+      overflow: hidden;
+    }
+    .hero-frame::before,
+    .hero-frame::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hero-frame::before {
+      top: 10px; left: 10px;
+      border-top: 2px solid var(--flame);
+      border-left: 2px solid var(--flame);
+    }
+    .hero-frame::after {
+      bottom: 10px; right: 10px;
+      border-bottom: 2px solid var(--flame);
+      border-right: 2px solid var(--flame);
+    }
+    .hero-img-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-frame:hover .hero-img { transform: scale(1.015); }
+    .hero-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(8, 7, 9, 0.92) 0%, rgba(8, 7, 9, 0.15) 35%, transparent 60%),
+        linear-gradient(135deg, rgba(255, 85, 32, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-stamp {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 5px 10px;
+      background: rgba(8, 7, 9, 0.78);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      height: 76px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
+    }
+    .brand-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--flame);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .brand-info h1 {
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .brand-meta {
+      font-size: 0.86rem;
+      color: var(--ink-dim);
+      margin-top: 5px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-dc {
+      background: var(--flame);
+      border-color: var(--flame);
+      color: #09080a;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+      padding-right: 22px;
+    }
+    .btn-dc:hover {
+      background: #ff7043;
+      border-color: #ff7043;
+      box-shadow: 0 8px 24px rgba(255, 85, 32, 0.35);
+    }
+    .spin {
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .ticker {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid var(--line);
+      background: rgba(17, 15, 20, 0.7);
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 32px;
+      padding: 9px 0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-dim);
+      animation: marquee 28s linear infinite;
+    }
+    .ticker-track span b {
+      color: var(--flame);
+      margin-right: 10px;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+    }
+
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 7, 9, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      position: relative;
+      font-family: var(--font-sans);
+      background: none;
+      border: none;
+      color: var(--ink-dim);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 16px 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.18s;
+    }
+    .tab-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      transition: color 0.18s;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active { color: var(--ink); }
+    .tab.active .tab-num { color: var(--flame); }
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--flame);
+      box-shadow: 0 0 12px var(--flame);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    .panel {
+      display: none;
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 34px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head:first-child { margin-top: 0; }
+    .section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+    .section-en {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      display: inline-block;
+    }
+    .dot-good { background: var(--good); box-shadow: 0 0 10px rgba(46, 230, 138, 0.5); }
+    .dot-evil { background: var(--evil); box-shadow: 0 0 10px rgba(255, 59, 78, 0.5); }
+    .dot-neutral { background: var(--neutral); box-shadow: 0 0 10px rgba(244, 185, 66, 0.5); }
+    .count-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      padding: 1px 7px;
+      border: 1px solid var(--line);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr)) 2fr;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      margin-bottom: 18px;
+    }
+    .stat-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+    .stat-note {
+      font-size: 0.88rem;
+      color: var(--ink-dim);
+      line-height: 1.5;
+    }
+    .c-good { color: var(--good); }
+    .c-evil { color: var(--evil); }
+    .c-neutral { color: var(--neutral); }
+    .c-flame { color: var(--flame); }
+
+    .win-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .win-item {
+      background: var(--bg);
+      padding: 14px 18px;
+      font-size: 0.85rem;
+    }
+    .win-item strong {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 4px;
+      padding: 2px 7px;
+      border: 1px solid var(--line-strong);
+    }
+    .win-item p { color: var(--ink-dim); margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-dim);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { color: var(--ink); border-color: var(--line-strong); }
+    .chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .chip[data-f="好人"].active { background: var(--good); border-color: var(--good); color: #05140c; }
+    .chip[data-f="壞人"].active { background: var(--evil); border-color: var(--evil); color: #190407; }
+    .chip[data-f="中立"].active { background: var(--neutral); border-color: var(--neutral); color: #171002; }
+
+    .search-box {
+      flex: 1;
+      min-width: 180px;
+      max-width: 280px;
+      position: relative;
+      margin-left: auto;
+    }
+    .search-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      padding: 7px 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input::placeholder { color: var(--ink-faint); }
+    .search-input:focus { border-color: var(--flame); }
+
+    .toggle-check {
+      font-size: 0.82rem;
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 6px;
+    }
+    .toggle-check input {
+      accent-color: var(--flame);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .role-item {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line-strong);
+      padding: 16px 18px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .role-item[data-faction="好人"] { border-left-color: var(--good); }
+    .role-item[data-faction="壞人"] { border-left-color: var(--evil); }
+    .role-item[data-faction="中立"] { border-left-color: var(--neutral); }
+    .role-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+    .role-item[data-faction="好人"]:hover { border-left-color: var(--good); }
+    .role-item[data-faction="壞人"]:hover { border-left-color: var(--evil); }
+    .role-item[data-faction="中立"]:hover { border-left-color: var(--neutral); }
+
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .role-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tag-must {
+      color: var(--good);
+      background: rgba(46, 230, 138, 0.08);
+      border-color: rgba(46, 230, 138, 0.35);
+    }
+    .tag-pool {
+      color: var(--pool);
+      background: rgba(76, 201, 240, 0.08);
+      border-color: rgba(76, 201, 240, 0.3);
+    }
+    .tag-ok {
+      color: var(--good);
+      background: rgba(46, 230, 138, 0.08);
+      border-color: rgba(46, 230, 138, 0.35);
+    }
+    .tag-muted {
+      color: var(--ink-dim);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--line);
+    }
+    .role-skill {
+      font-size: 0.86rem;
+      color: #cdc4ba;
+      line-height: 1.6;
+    }
+
+    .timeline {
+      border-top: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      padding: 18px 14px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.15s;
+    }
+    .tl-item:hover { background: var(--bg-elev); }
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-right: 1px solid var(--line);
+      padding-right: 16px;
+    }
+    .tl-time {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: var(--flame);
+    }
+    .tl-dur {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+    }
+    .tl-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .tl-sub {
+      font-size: 0.85rem;
+      color: var(--ink-dim);
+    }
+
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .rule-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rule-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rule-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--flame);
+      font-weight: 700;
+    }
+    .rule-item h4 {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+    .rule-item p {
+      font-size: 0.86rem;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .rule-item .extra {
+      font-size: 0.79rem;
+      color: var(--ink-dim);
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+    }
+    a.inline-link {
+      color: var(--flame);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 85, 32, 0.4);
+      transition: border-color 0.15s;
+    }
+    a.inline-link:hover { border-bottom-color: var(--flame); }
+
+    .roster-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.88rem;
+    }
+    .progress-pct {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--flame), var(--gold));
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .member-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .member-card {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .member-card:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+    }
+    .member-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .member-name-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+    .member-no {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--ink-faint);
+    }
+    .member-name {
+      font-weight: 900;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+    }
+    .dc-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dc-dot::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-faint);
+    }
+    .dc-dot.in::before {
+      background: var(--good);
+      box-shadow: 0 0 8px var(--good);
+    }
+    .twitch-link {
+      color: #b983ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .twitch-link:hover { text-decoration: underline; }
+    .member-note {
+      font-size: 0.79rem;
+      color: var(--gold);
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 64px 20px;
+      font-family: var(--font-mono);
+      color: var(--ink-dim);
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+    }
+    .footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell { border-bottom: 1px solid var(--line); }
+      .stat-cell:nth-child(2n) { border-right: none; }
+      .stat-cell:last-child {
+        grid-column: 1 / -1;
+        border-right: none;
+        border-bottom: none;
+      }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 14px 16px 0; }
+      .hero-img-wrap { aspect-ratio: 16 / 9; }
+      .hero-img { height: 100%; object-fit: cover; }
+      .brand-logo { height: 58px; }
+      .tabs { padding: 0 16px; gap: 22px; }
+      .container { padding: 24px 16px 48px; }
+      .tl-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 16px 8px;
+      }
+      .tl-left {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+        border-right: none;
+        padding-right: 0;
+      }
+      .search-box { margin-left: 0; max-width: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" id="ambientGlow"></div>
+  <div class="grain"></div>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <span class="live-pill"><span class="pulse-dot"></span>EVENT // CASE 1225</span>
+      <span id="syncStatus">SYNCING SHEET...</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-frame">
+      <div class="hero-stamp">GOOSE GOOSE DUCK // COLLAB</div>
+      <div class="hero-img-wrap">
+        <img class="hero-img" src="https://i.postimg.cc/4NbM0rMH/kai-shi.jpg" alt="全員惡鴨主視覺" />
+      </div>
+    </div>
+
+    <div class="hero-bar">
+      <div class="brand">
+        <img class="brand-logo" src="https://i.postimg.cc/258fTzSS/quan-yuan-e-ya.png" alt="全員惡鴨" />
+        <div class="brand-info">
+          <div class="brand-eyebrow">SPECIAL COLLABORATION NIGHT</div>
+          <h1 id="eventTitle">12/25（五）《鵝鴨殺》連動派對</h1>
+          <div class="brand-meta" id="eventMeta">讀取活動資訊中...</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a id="dcBtn" class="btn btn-dc" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+          進入 Discord 語音房 ↗
+        </a>
+        <button class="btn" id="reloadBtn" onclick="loadData()">
+          <span id="reloadIcon">↻</span> 重整資料
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>//</b> 12.25 全員惡鴨</span>
+      <span><b>//</b> TRUST NO ONE</span>
+      <span><b>//</b> GOOSE GOOSE DUCK COLLAB</span>
+      <span><b>//</b> ALL EYES ON DECK</span>
+      <span><b>//</b> 12.25 全員惡鴨</span>
+      <span><b>//</b> TRUST NO ONE</span>
+      <span><b>//</b> GOOSE GOOSE DUCK COLLAB</span>
+      <span><b>//</b> ALL EYES ON DECK</span>
+      <span><b>//</b> 12.25 全員惡鴨</span>
+      <span><b>//</b> TRUST NO ONE</span>
+      <span><b>//</b> GOOSE GOOSE DUCK COLLAB</span>
+      <span><b>//</b> ALL EYES ON DECK</span>
+    </div>
+  </div>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="schedule" onclick="switchTab('schedule')">
+        <span class="tab-num">01</span>流程與規則
+      </button>
+      <button class="tab" data-tab="members" onclick="switchTab('members')">
+        <span class="tab-num">02</span>出席名單
+      </button>
+      <button class="tab" data-tab="roles" onclick="switchTab('roles')">
+        <span class="tab-num">03</span>當日角色
+      </button>
+    </nav>
+  </div>
+
+  <main class="container">
+    <div id="loading" class="loading">[ 同步 Google 試算表資料中... ]</div>
+
+    <section id="panel-schedule" class="panel">
+      <div class="section-head">
+        <div class="section-title">當日時間流程</div>
+        <span class="section-en">RUNDOWN // TIMELINE</span>
+      </div>
+      <div class="timeline" id="timelineContainer"></div>
+
+      <div class="section-head">
+        <div class="section-title">語音房與開台規則</div>
+        <span class="section-en">PROTOCOL // RULES</span>
+      </div>
+      <div class="rules-list" id="rulesContainer"></div>
+    </section>
+
+    <section id="panel-members" class="panel">
+      <div class="roster-header">
+        <div class="progress-wrap" id="memberProgress"></div>
+        <label class="toggle-check">
+          <input type="checkbox" id="onlyMissingDC" onchange="renderMembers()"> 只看未進 DC
+        </label>
+      </div>
+      <div class="member-list" id="membersContainer"></div>
+    </section>
+
+    <section id="panel-roles" class="panel">
+      <div class="stats-grid" id="roleStats"></div>
+      <div class="win-list" id="winConditions"></div>
+
+      <div class="toolbar">
+        <div class="chip-group">
+          <button class="chip active" data-f="ALL" onclick="setFaction('ALL', this)">全部</button>
+          <button class="chip" data-f="好人" onclick="setFaction('好人', this)">好人</button>
+          <button class="chip" data-f="壞人" onclick="setFaction('壞人', this)">壞人</button>
+          <button class="chip" data-f="中立" onclick="setFaction('中立', this)">中立</button>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="onlyMust" onchange="renderRoles()"> 只看必出
+        </label>
+        <div class="search-box">
+          <input type="search" id="roleSearch" class="search-input" placeholder="搜尋角色名稱或技能..." oninput="renderRoles()" />
+        </div>
+      </div>
+
+      <div id="rolesContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>12/25 全員惡鴨 // GOOSE GOOSE DUCK</span>
+    <span id="footerInfo">LIVE SYNC</span>
+  </footer>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwj7SNxS8vujXMivZa3ZEeHuSGMsNXx3Mz8e6T673DZ2ESiUWT7ZbSWVJNvCBzyCp-4RA/exec';
+
+    let DATA = null;
+    let CURRENT_FACTION = 'ALL';
+    let ACTIVE_TAB = 'schedule';
+    let IS_LOADING = false;
+
+    const AMBIENT_MAP = {
+      'ALL': 'rgba(255, 85, 32, 0.14)',
+      '好人': 'rgba(46, 230, 138, 0.14)',
+      '壞人': 'rgba(255, 59, 78, 0.16)',
+      '中立': 'rgba(244, 185, 66, 0.14)'
+    };
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function linkify(str) {
+      return esc(str).replace(/(https?:\/\/[^\s<]+)/g, '<a class="inline-link" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    }
+
+    function formatTwitchUrl(val) {
+      const s = String(val || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      return 'https://www.twitch.tv/' + encodeURIComponent(s.replace(/^@/, ''));
+    }
+
+    function switchTab(name, updateHash = true) {
+      if (!['schedule', 'members', 'roles'].includes(name)) name = 'schedule';
+      ACTIVE_TAB = name;
+
+      document.querySelectorAll('.tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === name);
+      });
+      document.querySelectorAll('.panel').forEach(p => {
+        p.classList.toggle('active', DATA && p.id === 'panel-' + name);
+      });
+
+      if (updateHash && location.hash !== '#' + name) {
+        history.replaceState(null, '', '#' + name);
+      }
+    }
+
+    function setFaction(faction, btn) {
+      CURRENT_FACTION = faction;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.documentElement.style.setProperty('--ambient', AMBIENT_MAP[faction] || AMBIENT_MAP.ALL);
+      renderRoles();
+    }
+
+    function setLoadingState(loading) {
+      IS_LOADING = loading;
+      const btn = document.getElementById('reloadBtn');
+      const icon = document.getElementById('reloadIcon');
+      const loadingEl = document.getElementById('loading');
+
+      btn.disabled = loading;
+      icon.classList.toggle('spin', loading);
+      document.getElementById('syncStatus').textContent = loading ? 'SYNCING SHEET...' : ('UPDATED // ' + (DATA?.updatedAt || 'LIVE'));
+
+      if (loading && !DATA) {
+        loadingEl.style.display = 'block';
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      } else if (!loading) {
+        loadingEl.style.display = 'none';
+      }
+    }
+
+    async function loadData() {
+      if (IS_LOADING) return;
+      setLoadingState(true);
+
+      try {
+        const sep = API_URL.includes('?') ? '&' : '?';
+        const res = await fetch(API_URL + sep + 't=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        DATA = await res.json();
+        setLoadingState(false);
+        renderAll();
+        switchTab(ACTIVE_TAB, false);
+      } catch (err) {
+        setLoadingState(false);
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('loading').textContent = '[ 讀取失敗：' + (err?.message || '請確認 GAS 已部署為所有人可存取') + ' ]';
+      }
+    }
+
+    function renderAll() {
+      const info = DATA?.overview?.info || {};
+      document.getElementById('eventTitle').textContent = info.name || '12/25（五）《鵝鴨殺》連動派對';
+      document.getElementById('eventMeta').textContent =
+        [info.date, info.time, info.host ? '主辦 ' + info.host : ''].filter(Boolean).join(' · ') || '12/25 連動活動資訊';
+
+      const dcBtn = document.getElementById('dcBtn');
+      if (info.discord && /^https?:\/\//i.test(info.discord)) {
+        dcBtn.href = info.discord;
+        dcBtn.style.display = 'inline-flex';
+      } else {
+        dcBtn.style.display = 'none';
+      }
+
+      renderRoles();
+      renderSchedule();
+      renderMembers();
+
+      const updated = DATA?.updatedAt || '';
+      document.getElementById('footerInfo').textContent = 'GOOGLE SHEETS SYNC · ' + updated;
+      document.getElementById('syncStatus').textContent = updated ? ('SYNCED // ' + updated) : 'LIVE SYNC';
+    }
+
+    function renderRoles() {
+      const r = DATA?.roles || {};
+      const c = r.counts || {};
+
+      document.getElementById('roleStats').innerHTML = `
+        <div class="stat-cell"><span class="stat-label">TOTAL</span><span class="stat-value c-flame">${esc(c.total || '0')}</span></div>
+        <div class="stat-cell"><span class="stat-label">GOOD // 好人</span><span class="stat-value c-good">${esc(c.good || '-')}</span></div>
+        <div class="stat-cell"><span class="stat-label">EVIL // 壞人</span><span class="stat-value c-evil">${esc(c.evil || '-')}</span></div>
+        <div class="stat-cell"><span class="stat-label">NEUTRAL // 中立</span><span class="stat-value c-neutral">${esc(c.neutral || '-')}</span></div>
+        <div class="stat-cell"><span class="stat-label">SETUP NOTE</span><div class="stat-note">${esc(c.summary || '依當日實際出席人數動態調整')}</div></div>
+      `;
+
+      document.getElementById('winConditions').innerHTML = (r.winConditions || []).map(w => `
+        <div class="win-item">
+          <strong>${esc(w.faction)}</strong>
+          <p>${esc(w.desc)}</p>
+        </div>
+      `).join('');
+
+      const onlyMust = document.getElementById('onlyMust').checked;
+      const keyword = (document.getElementById('roleSearch').value || '').trim().toLowerCase();
+
+      const filtered = (r.list || []).filter(item => {
+        if (CURRENT_FACTION !== 'ALL' && item.faction !== CURRENT_FACTION) return false;
+        const statusStr = String(item.status || '');
+        if (onlyMust && !statusStr.includes('必出')) return false;
+        if (keyword) {
+          const hay = (String(item.name || '') + ' ' + String(item.skill || '')).toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      const groups = [
+        { key: '好人', en: 'GEESE // GOOD', dot: 'dot-good' },
+        { key: '壞人', en: 'DUCKS // EVIL', dot: 'dot-evil' },
+        { key: '中立', en: 'NEUTRAL // ROGUE', dot: 'dot-neutral' }
+      ];
+
+      let html = '';
+      groups.forEach(g => {
+        const items = filtered.filter(i => i.faction === g.key);
+        if (!items.length) return;
+        html += `
+          <div class="section-head">
+            <div class="section-title"><span class="dot ${g.dot}"></span>${g.key} <span class="count-num">${items.length}</span></div>
+            <span class="section-en">${g.en}</span>
+          </div>
+          <div class="role-grid">
+        ` + items.map(it => {
+          const isMust = String(it.status || '').includes('必出');
+          return `
+            <article class="role-item" data-faction="${esc(g.key)}">
+              <div class="role-top">
+                <div class="role-name">${esc(it.name)}</div>
+                <span class="tag ${isMust ? 'tag-must' : 'tag-pool'}">${isMust ? '必出' : '抽籤池'}</span>
+              </div>
+              <div class="role-skill">${esc(it.skill)}</div>
+            </article>
+          `;
+        }).join('') + `</div>`;
+      });
+
+      document.getElementById('rolesContainer').innerHTML = html || '<div class="loading">[ 沒有符合條件的角色 ]</div>';
+    }
+
+    function renderSchedule() {
+      const s = DATA?.schedule || {};
+      const timeline = s.timeline || [];
+      document.getElementById('timelineContainer').innerHTML = timeline.length
+        ? timeline.map(t => `
+          <div class="tl-item">
+            <div class="tl-left">
+              <div class="tl-time">${esc(t.time)}</div>
+              ${t.duration && t.duration !== '—' ? `<div class="tl-dur">${esc(t.duration)}</div>` : ''}
+            </div>
+            <div>
+              <div class="tl-title">${esc(t.title)}</div>
+              <div class="tl-sub">${[t.owner ? '負責：' + t.owner : '', t.progress, t.note].filter(Boolean).map(esc).join(' ｜ ')}</div>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="loading">[ 尚未填寫流程 ]</div>';
+
+      const rules = s.rules || [];
+      document.getElementById('rulesContainer').innerHTML = rules.length
+        ? rules.map((r, idx) => `
+          <div class="rule-item">
+            <div class="rule-head">
+              <span class="rule-idx">${String(idx + 1).padStart(2, '0')}</span>
+              <h4>${esc(r.item)}</h4>
+            </div>
+            <p>${linkify(r.content)}</p>
+            ${r.extra ? `<div class="extra">${esc(r.extra)}</div>` : ''}
+          </div>
+        `).join('')
+        : '<div class="loading">[ 尚未填寫規則 ]</div>';
+    }
+
+    function renderMembers() {
+      const ov = DATA?.overview || {};
+      const st = ov.stats || {};
+      const rateNum = parseFloat(String(st.rate || '0').replace('%', '')) || 0;
+
+      document.getElementById('memberProgress').innerHTML = `
+        <div class="progress-top">
+          <span>已確認 <strong>${esc(st.confirmed || 0)}</strong> 人 · <span style="color:var(--ink-dim);">尚缺 ${esc(st.needed || 0)} 人</span></span>
+          <span class="progress-pct">${esc(st.rate || '0%')}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(Math.max(rateNum, 0), 100)}%"></div></div>
+      `;
+
+      const onlyMissingDC = document.getElementById('onlyMissingDC').checked;
+      const members = (ov.members || []).filter(m => !onlyMissingDC || !m.inDC);
+
+      document.getElementById('membersContainer').innerHTML = members.length
+        ? members.map(m => {
+          const displayName = m.name || '待補／遞補';
+          const isOk = m.status === '已確認';
+          const idText = m.id && m.id !== '—' ? m.id : '';
+          const twitchUrl = formatTwitchUrl(m.twitch);
+          return `
+            <div class="member-card">
+              <div class="member-top">
+                <div class="member-name-wrap">
+                  <span class="member-no">${esc(String(m.no ?? '').padStart(2, '0'))}</span>
+                  <span class="member-name">${esc(displayName)}</span>
+                </div>
+                ${m.status ? `<span class="tag ${isOk ? 'tag-ok' : 'tag-muted'}">${esc(m.status)}</span>` : ''}
+              </div>
+              <div class="member-meta">
+                ${idText ? `<span>${esc(idText)}</span>` : ''}
+                ${m.group ? `<span>${esc(m.group)}</span>` : ''}
+                <span class="dc-dot ${m.inDC ? 'in' : ''}">${m.inDC ? '已進 DC' : '未進 DC'}</span>
+                ${twitchUrl ? `<a class="twitch-link" href="${esc(twitchUrl)}" target="_blank" rel="noopener noreferrer">Twitch ↗</a>` : ''}
+              </div>
+              ${m.note ? `<div class="member-note">${esc(m.note)}</div>` : ''}
+            </div>
+          `;
+        }).join('')
+        : '<div class="loading">[ 沒有符合條件的成員 ]</div>';
+    }
+
+    const initialHash = location.hash.replace('#', '');
+    if (['schedule', 'members', 'roles'].includes(initialHash)) {
+      ACTIVE_TAB = initialHash;
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
