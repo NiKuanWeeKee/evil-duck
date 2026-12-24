@@ -1554,7 +1554,10 @@
       const diff = new Date(EVENT_START).getTime() - Date.now();
       if (isNaN(diff)) return;
       if (diff <= 0) {
-        box.innerHTML = `<a class="countdown-live" href="${HOST_TWITCH}" target="_blank" rel="noopener noreferrer">🔴 LIVE NOW // 全員惡鴨開殺中 ↗</a>`;
+        box.innerHTML = `
+          <div class="hero-cd-label">ON AIR // 12.25 全員惡鴨</div>
+          <a class="hero-cd-live" href="${HOST_TWITCH}" target="_blank" rel="noopener noreferrer">🔴 LIVE NOW · 進入 WeeKee 直播間 ↗</a>
+        `;
         return;
       }
       const d = Math.floor(diff / 86400000);
@@ -1562,7 +1565,10 @@
       const m = Math.floor((diff % 3600000) / 60000);
       const s = Math.floor((diff % 60000) / 1000);
       const pad = n => String(n).padStart(2, '0');
-      box.textContent = `COUNTDOWN // ${d > 0 ? d + 'D ' : ''}${pad(h)}H ${pad(m)}M ${pad(s)}S`;
+      box.innerHTML = `
+        <div class="hero-cd-label">LIVE COUNTDOWN // 12.25 13:00</div>
+        <div class="hero-cd-time">${d > 0 ? d + 'D ' : ''}${pad(h)}:${pad(m)}:${pad(s)}</div>
+      `;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
