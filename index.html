@@ -1453,7 +1453,9 @@
               <div class="member-top">
                 <div class="member-name-wrap">
                   <span class="member-no">${esc(String(m.no ?? '').padStart(2, '0'))}</span>
-                  <span class="member-name">${esc(displayName)}</span>
+                  ${twitchUrl
+                    ? `<a class="member-name" href="${esc(twitchUrl)}" target="_blank" rel="noopener noreferrer">${esc(displayName)}</a>`
+                    : `<span class="member-name">${esc(displayName)}</span>`}
                 </div>
                 ${m.status ? `<span class="tag ${isOk ? 'tag-ok' : 'tag-muted'}">${esc(m.status)}</span>` : ''}
               </div>
@@ -1461,7 +1463,6 @@
                 ${idText ? `<span>${esc(idText)}</span>` : ''}
                 ${m.group ? `<span>${esc(m.group)}</span>` : ''}
                 <span class="dc-dot ${m.inDC ? 'in' : ''}">${m.inDC ? '已進 DC' : '未進 DC'}</span>
-                ${twitchUrl ? `<a class="twitch-link" href="${esc(twitchUrl)}" target="_blank" rel="noopener noreferrer">Twitch ↗</a>` : ''}
                 ${handle ? `<button class="multi-pick ${isPicked ? 'picked' : ''}" onclick="toggleTwitchPick('${esc(handle)}')">${isPicked ? '✓ 已選' : '+ 多視窗'}</button>` : ''}
               </div>
               ${m.note ? `<div class="member-note">${esc(m.note)}</div>` : ''}
