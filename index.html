@@ -933,8 +933,8 @@
         </div>
       </div>
       <div class="hero-actions">
-        <a id="dcBtn" class="btn btn-dc" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
-          進入 Discord 語音房 ↗
+        <a class="btn btn-dc" href="https://www.twitch.tv/weekee0121" target="_blank" rel="noopener noreferrer">
+          WeeKee Twitch 直播 ↗
         </a>
         <button class="btn" id="reloadBtn" onclick="loadData()">
           <span id="reloadIcon">↻</span> 重整資料
@@ -1130,14 +1130,6 @@
       document.getElementById('eventTitle').textContent = info.name || '12/25（五）《鵝鴨殺》連動派對';
       document.getElementById('eventMeta').textContent =
         [info.date, info.time, info.host ? '主辦 ' + info.host : ''].filter(Boolean).join(' · ') || '12/25 連動活動資訊';
-
-      const dcBtn = document.getElementById('dcBtn');
-      if (info.discord && /^https?:\/\//i.test(info.discord)) {
-        dcBtn.href = info.discord;
-        dcBtn.style.display = 'inline-flex';
-      } else {
-        dcBtn.style.display = 'none';
-      }
 
       renderRoles();
       renderSchedule();
